@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced base styles for better typography */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Enhanced line heights for better readability */
+  p {
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+  }
+}
+
+/* Custom utilities for enhanced design */
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+  
+  /* Enhanced gradient text */
+  .gradient-text-blue-green {
+    background: linear-gradient(135deg, #003366 0%, #6CB42C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Smooth transitions for all interactive elements */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Enhanced shadows with color tints */
+  .shadow-blue-soft {
+    box-shadow: 0 10px 25px -5px rgba(0, 51, 102, 0.1), 0 4px 6px -2px rgba(0, 51, 102, 0.05);
+  }
+  
+  .shadow-green-soft {
+    box-shadow: 0 10px 25px -5px rgba(108, 180, 44, 0.1), 0 4px 6px -2px rgba(108, 180, 44, 0.05);
+  }
+  
+  .shadow-yellow-soft {
+    box-shadow: 0 10px 25px -5px rgba(253, 184, 19, 0.1), 0 4px 6px -2px rgba(253, 184, 19, 0.05);
+  }
+}
+
+/* Enhanced focus states for accessibility */
+@layer components {
+  .focus-ring {
+    @apply focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:ring-offset-2 focus:ring-offset-white;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-yellow-500 to-yellow-400 hover:from-yellow-400 hover:to-yellow-300 text-blue-900 font-poppins font-bold shadow-2xl shadow-yellow-500/25 hover:shadow-yellow-400/40 transform hover:scale-105 transition-all duration-500 ease-out focus-ring;
+  }
+}
